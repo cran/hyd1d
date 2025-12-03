@@ -49,7 +49,7 @@ This functions queries online water level data through the
   Federal Institute of Hydrology by email (\email{Datenstelle-M1@bafg.de}).
 }
 \examples{
-\dontshow{if (hyd1d:::.pegelonline_status()) (if (getRversion() >= "3.4") withAutoprint else force)(\{ # examplesIf}
+\dontshow{if (hyd1d:::.pegelonline_status()) withAutoprint(\{ # examplesIf}
    getPegelonlineW(gauging_station = "DESSAU", time = Sys.time() - 3600)
    getPegelonlineW(gauging_station = "DESSAU", time = Sys.Date() - 1)
 \dontshow{\}) # examplesIf}
