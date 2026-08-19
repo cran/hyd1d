@@ -28,7 +28,7 @@ This dataset contains the 30 stationary 1d water levels for the
   river stationing. They range from extremely low to extremely high flow 
   conditions and are usually separated vertically by 0.2 - 0.6 m.
   
-  \if{html}{\figure{flys3waterlevels.png}{options: alt="Figure: flys3waterlevels.png" style="text-align: center; width: 60\%;"}}
+  \if{html}{\figure{flys3waterlevels.png}{options: alt="Figure: flys3waterlevels.png" style="text-align: center; width: 576px; height: 576px;"}}
   \if{latex}{\figure{flys3waterlevels.pdf}{options: width=7cm}}
 }
 \details{

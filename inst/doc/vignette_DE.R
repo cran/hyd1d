@@ -600,9 +600,9 @@ cat('<p style="text-align: center;">$WSL = WSL_{0.5MQ} + Gewicht * (WSL_{0.75MQ}
 # install.packages("hyd1d")
 
 ## ----install-git, eval = FALSE------------------------------------------------
-# install.packages("devtools")
-# library(devtools)
-# devtools::install_github("bafg-bund/hyd1d")
+# install.packages("pak")
+# library(pak)
+# pak::pak("git::https://gitlab.opencode.de/bafg-bund/hyd1d.git")
 
 ## ----library, eval = FALSE----------------------------------------------------
 # library(hyd1d)

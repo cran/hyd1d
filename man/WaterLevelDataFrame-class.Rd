@@ -30,7 +30,7 @@ further columns can be added.}
 
 \item{\code{river}}{is a required slot clearly determining the location of a station.
 Possible values of \code{river} have to be type \code{character}, have to
-have a length of one and are either \strong{Elbe} or \strong{Rhine}.}
+have a length of one.}
 
 \item{\code{time}}{is a slot determining the time for which the water level has been
 computed. \code{time} has to be type \code{\link[base:POSIXct]{c("POSIXct",

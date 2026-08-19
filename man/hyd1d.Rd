@@ -43,8 +43,8 @@ measured water level data at the gauging stations.
 Useful links:
 \itemize{
   \item \url{https://hyd1d.bafg.de}
-  \item \url{https://github.com/bafg-bund/hyd1d}
-  \item Report bugs at \url{https://github.com/bafg-bund/hyd1d/issues/}
+  \item \url{https://gitlab.opencode.de/bafg-bund/hyd1d}
+  \item Report bugs at \url{https://gitlab.opencode.de/bafg-bund/hyd1d/-/work_items}
 }
 
 }
@@ -53,6 +53,7 @@ Useful links:
 
 Authors:
 \itemize{
+  \item Arnd Weber \email{arnd.weber@bafg.de} (\href{https://orcid.org/0000-0002-5973-2770}{ORCID})
   \item Marcus Hatz \email{hatz@bafg.de}
 }
 

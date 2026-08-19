@@ -5,7 +5,7 @@
 \title{Initialize a WaterLevelDataFrame}
 \usage{
 WaterLevelDataFrame(
-  river = c("Elbe", "Rhine"),
+  river,
   time,
   gauging_stations = NULL,
   gauging_stations_missing = NULL,
@@ -19,7 +19,7 @@ WaterLevelDataFrame(
 \arguments{
 \item{river}{a required argument to fill the \linkS4class{WaterLevelDataFrame}-slot
 \code{river}. It has to be type \code{character}, has to have a length of
-one and can be either \strong{Elbe} or \strong{Rhine}.}
+one and can be \strong{Elbe} or \strong{Elbe_tidal} or \strong{Rhine}.}
 
 \item{time}{a required argument to fill the \linkS4class{WaterLevelDataFrame}-slot
 \code{time}. It has to be type \code{\link[base:POSIXct]{c("POSIXct",
@@ -72,7 +72,7 @@ of a \linkS4class{WaterLevelDataFrame}. If both stationing arguments
 (\code{station} and \code{station_int}) are specified, all elements of
 \code{station} have to be equal to \code{as.numeric(station_int / 1000)}.
 Minimum and maximum allowed values of \code{station} are
-\code{river}-specific: Elbe (km 0 - 585.7), Rhine (km 336.2 - 865.7).}
+\code{river}-specific: Elbe (km 0 - 585.7), Elbe_tidal (km 0 - 174.0), Rhine (km 336.2 - 865.7).}
 
 \item{station_int}{an optional argument to hand over the stationing along the
 specified \code{river}. If specified, it has to be type \code{integer}
@@ -81,8 +81,7 @@ and has to have the same length as other optional arguments (\code{id},
 of a \linkS4class{WaterLevelDataFrame}. If both stationing arguments
 (\code{station} and \code{station_int}) are specified, all elements of
 \code{station_int} have to be equal to \code{as.integer(station * 1000)}.
-Minimum and maximum allowed values of \code{station_int} are \code{river}-specific:
-Elbe (m 0 - 585700), Rhine (m 336200 - 865700).}
+Minimum and maximum allowed values of \code{station_int} are \code{river}-specific.}
 
 \item{w}{an optional argument to hand over the water level information along
 the stationing of the specified \code{river} for a given \code{time}. If
@@ -93,8 +92,7 @@ a \linkS4class{WaterLevelDataFrame}. If not specified, the respective
 \linkS4class{WaterLevelDataFrame}-column \code{w} can be computed by the
 functions \code{\link{waterLevel}}, \code{\link{waterLevelPegelonline}},
 \code{\link{waterLevelFlys3}} and \code{\link{waterLevelFlys3Seq}}. Minimum
-and maximum allowed values of \code{w} are river-specific: Elbe (m a.s.l. 0
-- 130), Rhine (m a.s.l. 5 - 120).}
+and maximum allowed values of \code{w} are river-specific.}
 }
 \value{
 The function produces an object of class

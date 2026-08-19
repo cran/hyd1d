@@ -6,10 +6,19 @@
   neighboring gauging stations according to the INFORM 3-method Flood2
   (Flut2)}
 \usage{
-waterLevelFlood2(wldf)
+waterLevelFlood2(wldf, value = NULL, df = NULL)
 }
 \arguments{
 \item{wldf}{an object of class \linkS4class{WaterLevelDataFrame}.}
+
+\item{value}{an optional value of type \code{character}. Commonly available
+values are \code{c("MThw", "MTnw", "HThw", "NTnw", "HHW", "NNW", "MNW",
+"MW", "MHW")} or a column supplied in \code{df}.}
+
+\item{df}{an optional object of type \code{data.frame}, which must contain
+the columns \code{gauging_station}, \code{river}, \code{longitude},
+\code{latitude}, \code{km_csa}, \code{pnp} and finally a water level column
+named in \code{value}.}
 }
 \value{
 An object of class \linkS4class{WaterLevelDataFrame}.
@@ -32,16 +41,43 @@ This function computes a 1d water level according to the
 This function computes a water level through simple linear
   interpolation of water levels at neighboring gauging stations. Historically
   it has been designed for rivers without 1d reference water levels provided
-  by FLYS3 for \code{\link{df.flys}}.
+  by FLYS3 for \code{\link{df.flys}}. In the meantime it has been extended to
+  linearly interpolate characteristic water levels queried from 
+  \href{https://pegelonline.wsv.de/gast/start}{PEGELONLINE} through
+  \code{\link{getPegelonlineCharacteristicValues}} or supplied through the
+  external data provided with \code{df}.
 }
 \examples{
+# using internal gauging data
 wldf <- WaterLevelDataFrame(river   = "Elbe",
                             time    = as.POSIXct("2016-12-21"),
                             station = seq(257, 262, 0.1))
 wldf1 <- waterLevelFlood2(wldf)
-wldf1
+
+# using characteristic water levels queried from PEGELONLINE
+wldf2 <- WaterLevelDataFrame(river   = "Elbe_tidal",
+                            time    = as.POSIXct(NA),
+                            station_int = as.integer(seq(0, 170000, 1000)))
+wldf2 <- waterLevelFlood2(wldf2, "MThw")
+
+# supply external water levels through a data.frame
+df <- data.frame(gauging_station = c("test1", "test2"),
+                 river = c("Elbe_tidal", "Elbe_tidal"),
+                 longitude = c(4, 5),
+                 latitude = c(4, 5),
+                 km_csa = c(60, 40),
+                 pnp = c(0, 0),
+                 MThw = c(400, 450))
+wldf3 <- WaterLevelDataFrame(river   = "Elbe_tidal",
+                            time    = as.POSIXct(NA),
+                            station_int = as.integer(seq(30000, 70000,
+                                                         1000)))
+wldf3 <- waterLevelFlood2(wldf3, "MThw", df)
 
 }
 \references{
 \insertRef{rosenzweig_inform_2011}{hyd1d}
+}
+\seealso{
+\code{\link{getPegelonlineCharacteristicValues}}
 }

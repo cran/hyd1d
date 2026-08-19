@@ -141,9 +141,9 @@ lrd <- function(x, y) {
 # install.packages("hyd1d")
 
 ## ----install_git, eval = FALSE------------------------------------------------
-# install.packages("devtools")
-# library(devtools)
-# devtools::install_github("bafg-bund/hyd1d")
+# install.packages("pak")
+# library(pak)
+# pak::pak("git::https://gitlab.opencode.de/bafg-bund/hyd1d.git")
 
 ## ----library, eval = TRUE, echo = TRUE, error = FALSE, warning = FALSE, message = FALSE----
 library(hyd1d)
